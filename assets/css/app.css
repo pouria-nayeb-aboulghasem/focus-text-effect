@@ -1,0 +1,65 @@
+/* reset browser default behavior */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.playground {
+    /* right, bottom, left, top: 0 */
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #222;
+    color: #fff;
+}
+
+.playground__content {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #222;
+}
+
+.playground__content:nth-child(1) {
+    filter: blur(10px);
+}
+
+.playground__content:nth-child(2) {
+    clip-path: circle(100px at var(--x) var(--y));
+}
+
+.playground__title {
+    position: absolute;
+
+    font-size: 8rem;
+    text-transform: uppercase;
+    
+    transform: translate(calc(var(--x) / 25), calc(var(--y)/25));
+}
+
+.playground__circle {
+    position: absolute;
+    left: -100px;
+    top: -100px;
+
+    width: 200px;
+    height: 200px;
+    border: 2px solid #fff;
+
+    border-radius: 50%;
+
+    box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.7);
+
+    transform: translate(var(--x), var(--y));
+}
