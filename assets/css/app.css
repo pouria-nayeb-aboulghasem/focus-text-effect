@@ -33,10 +33,12 @@
 
 .playground__content:nth-child(1) {
     filter: blur(10px);
+    z-index: 1;
 }
 
 .playground__content:nth-child(2) {
     clip-path: circle(100px at var(--x) var(--y));
+    z-index: 2;
 }
 
 .playground__title {
@@ -44,7 +46,7 @@
 
     font-size: 8rem;
     text-transform: uppercase;
-    
+
     transform: translate(calc(var(--x) / 25), calc(var(--y)/25));
 }
 
